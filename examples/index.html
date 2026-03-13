@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>accelerate-animate demo</title>
+    <link rel="stylesheet" href="../styles/accelerate.css" />
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: #172b4d;
+        background:
+          radial-gradient(circle at 10% 10%, rgba(34, 197, 94, 0.2), transparent 40%),
+          radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.25), transparent 35%),
+          linear-gradient(180deg, #f7fbff 0%, #eef5ff 100%);
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 16px 96px;
+      }
+      h1 {
+        margin-top: 0;
+        letter-spacing: -0.03em;
+        font-size: clamp(2rem, 7vw, 3rem);
+        line-height: 1.05;
+      }
+      h2 {
+        margin-top: 0;
+        font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+      }
+      section {
+        margin: 18px 0;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid #d9e3f4;
+        border-radius: 14px;
+        backdrop-filter: blur(8px);
+      }
+      .status {
+        margin: 0 0 16px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #ccdefe;
+        background: #eff6ff;
+        font-size: 0.92rem;
+      }
+      .status.error {
+        border-color: #f7c0c0;
+        background: #fff1f1;
+        color: #8d1f1f;
+      }
+      .card {
+        display: block;
+        width: 100%;
+        padding: 14px 18px;
+        margin: 8px 0;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid #dbe7ff;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .spacer {
+        min-height: 35vh;
+      }
+      ul.demo-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      ul.demo-list li {
+        margin: 10px 0;
+        padding: 10px 12px;
+        background: #ffffff;
+        border-radius: 10px;
+        border: 1px solid #dfe6f2;
+      }
+      @media (min-width: 700px) {
+        main {
+          padding: 56px 24px 120px;
+        }
+        section {
+          padding: 18px;
+        }
+        .card {
+          display: inline-block;
+          width: auto;
+          margin: 8px 8px 8px 0;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .spacer {
+          min-height: 48vh;
+        }
+      }
+      @media (min-width: 980px) {
+        .gallery {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="">
+      <p class="status" id="status">Loading accelerate-animate runtime...</p>
+      <h1 class="anim fade-in dur-300 ease-out">accelerate-animate demo</h1>
+
+      <section>
+        <h2>basic fade-in</h2>
+        <div class="card anim fade-in dur-150 ease-out">fade in card</div>
+      </section>
+
+      <section>
+        <h2>slide-up with dist token</h2>
+        <div class="card anim slide-up dist-28 blur-2 dur-250">slide-up dist-28</div>
+      </section>
+
+      <section class="inview stagger-45">
+        <h2>animation gallery (all 100 classes)</h2>
+        <div class="gallery" id="gallery-grid"></div>
+      </section>
+
+      <div class="spacer"></div>
+
+      <section>
+        <h2>inview trigger</h2>
+        <div class="card anim inview slide-right dist-24 dur-300">enters when visible</div>
+      </section>
+
+      <section class="inview stagger-80">
+        <h2>stagger list</h2>
+        <ul class="demo-list">
+          <li class="anim slide-up dur-200">stagger item 1</li>
+          <li class="anim slide-up dur-200">stagger item 2</li>
+          <li class="anim slide-up dur-200">stagger item 3</li>
+          <li class="anim slide-up dur-200">stagger item 4</li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module">
+      const statusEl = document.getElementById("status");
+      const galleryGrid = document.getElementById("gallery-grid");
+
+      const animations = [
+        "fade-in", "fade-out", "slide-up", "slide-down", "slide-left", "slide-right", "scale-in", "scale-out",
+        "bounce", "spin", "zoom-in", "zoom-out", "pop-in", "pop-out", "blur-in", "blur-out",
+        "rotate-in", "rotate-out", "flip-x", "flip-y", "drift-up", "drift-down", "drift-left", "drift-right",
+        "skew-in", "skew-out", "pulse", "flash", "shake-x", "shake-y", "wobble", "swing",
+        "float", "heartbeat", "fade-up", "fade-down", "fade-left", "fade-right", "roll-in", "roll-out",
+        "twirl-in", "twirl-out", "zoom-spin-in", "zoom-spin-out", "flip-in", "flip-out", "reveal-up", "reveal-down",
+        "reveal-left", "reveal-right", "lift-up", "lift-down", "lift-left", "lift-right", "snap-in", "snap-out",
+        "swirl-in", "swirl-out", "spin-in", "spin-out", "ghost-in", "ghost-out", "drop-in", "drop-out",
+        "rise-in", "rise-out", "tilt-in", "tilt-out", "hinge-in", "hinge-out", "squash-in", "squash-out",
+        "stretch-in", "stretch-out", "ripple-in", "ripple-out", "shimmer", "blink", "jolt-x", "jolt-y",
+        "tremor", "bob", "hover-up", "hover-down", "pop-left", "pop-right", "soft-zoom-in", "soft-zoom-out",
+        "blur-zoom-in", "blur-zoom-out", "sweep-left", "sweep-right", "curtain-up", "curtain-down", "fold-in", "fold-out",
+        "unfold-in", "unfold-out", "arc-in", "arc-out"
+      ];
+
+      if (galleryGrid) {
+        const durations = [500, 600, 700, 800, 900, 1000];
+        const accents = ["dist-18", "blur-2", "scale-108"];
+
+        galleryGrid.innerHTML = animations
+          .map((name, index) => {
+            const dur = durations[index % durations.length];
+            const accent = accents[index % accents.length];
+            return `<div class="card anim inview ${name} ${accent} dur-${dur}">${name}</div>`;
+          })
+          .join("");
+      }
+
+      async function boot() {
+        try {
+          const mod = await import("../dist/index.js");
+          mod.init({
+            debug: true,
+            ssrSafe: true,
+            threshold: 0.2,
+            respectReducedMotion: false
+          });
+
+          if (statusEl) {
+            statusEl.textContent = "Runtime loaded. Scroll to see in-view and stagger animations.";
+          }
+        } catch (error) {
+          if (statusEl) {
+            statusEl.classList.add("error");
+            statusEl.textContent =
+              "Could not load ../dist/index.js. Run npm run build in accelerate.js and open this page from a local server.";
+          }
+          console.error("accelerate-animate demo boot failed", error);
+        }
+      }
+
+      boot();
+    </script>
+  </body>
+</html>
